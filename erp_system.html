@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام ERP | إدارة الأعمال المتكاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    position: fixed;
+    right: 0; top: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 20px;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+
+  .logo-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+
+  .sidebar-section { padding: 16px 12px 8px; }
+  .sidebar-section-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; padding: 0 8px; margin-bottom: 6px; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    position: relative;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+
+  .nav-item.active {
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+
+  .nav-item .icon { width: 20px; text-align: center; font-size: 15px; }
+  .nav-badge {
+    margin-right: auto;
+    background: var(--danger);
+    color: white;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .sidebar-user {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .user-name { font-size: 13px; font-weight: 600; }
+  .user-role { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== MAIN ===== */
+  .main {
+    margin-right: var(--sidebar-w);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .topbar-title { font-size: 20px; font-weight: 700; flex: 1; }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 16px;
+    width: 280px;
+  }
+
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'Cairo', sans-serif;
+    font-size: 13px; width: 100%;
+  }
+
+  .search-bar input::placeholder { color: var(--text-muted); }
+
+  .topbar-actions { display: flex; gap: 10px; }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 15px;
+    position: relative;
+  }
+
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .icon-btn .dot {
+    position: absolute;
+    top: 7px; left: 7px;
+    width: 8px; height: 8px;
+    background: var(--danger);
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+  }
+
+  /* ===== CONTENT ===== */
+  .content { padding: 28px; flex: 1; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== KPI CARDS ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.08;
+    transform: translate(20px, -20px);
+  }
+
+  .kpi-card.blue::before { background: var(--accent); }
+  .kpi-card.purple::before { background: var(--accent2); }
+  .kpi-card.green::before { background: var(--accent3); }
+  .kpi-card.orange::before { background: var(--accent4); }
+
+  .kpi-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .blue .kpi-icon { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .purple .kpi-icon { background: rgba(124,58,237,0.15); color: var(--accent2); }
+  .green .kpi-icon { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .orange .kpi-icon { background: rgba(245,158,11,0.15); color: var(--accent4); }
+
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+  .kpi-change { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+  .kpi-change.up { color: var(--accent3); }
+  .kpi-change.down { color: var(--danger); }
+
+  /* ===== CHARTS AREA ===== */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .card-title { font-size: 16px; font-weight: 700; }
+  .card-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .btn-sm {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Chart Bars */
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 160px;
+  }
+
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+  .bar-wrap {
+    width: 100%;
+    height: 130px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .bar {
+    flex: 1;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.5s cubic-bezier(.175,.885,.32,1.275);
+    cursor: pointer;
+    min-height: 4px;
+  }
+
+  .bar.sales { background: linear-gradient(180deg, var(--accent), rgba(0,212,255,0.3)); }
+  .bar.expenses { background: linear-gradient(180deg, var(--accent2), rgba(124,58,237,0.3)); }
+  .bar:hover { filter: brightness(1.3); }
+
+  .bar-label { font-size: 11px; color: var(--text-muted); }
+
+  /* Donut Chart */
+  .donut-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+  .donut-svg { width: 140px; height: 140px; }
+
+  .donut-legend { width: 100%; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legend-item:last-child { border-bottom: none; }
+
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-val { margin-right: auto; font-weight: 700; }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+  thead th {
+    text-align: right;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .badge-blue { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .badge-orange { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .badge-red { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+  .avatar-sm {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== BOTTOM GRID ===== */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ===== ACTIVITY ===== */
+  .activity-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .activity-item { display: flex; gap: 12px; align-items: flex-start; }
+
+  .activity-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .activity-text { font-size: 13px; line-height: 1.5; }
+  .activity-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ===== TASKS ===== */
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .task-check {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .task-check.done { background: var(--accent3); border-color: var(--accent3); color: white; font-size: 11px; }
+
+  .task-text { flex: 1; }
+  .task-text.done-text { text-decoration: line-through; color: var(--text-muted); }
+  .task-priority { font-size: 11px; }
+
+  /* ===== MODULE PAGES ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .section-title { font-size: 22px; font-weight: 800; }
+  .section-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .stat-mini-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .stat-mini-val { font-size: 20px; font-weight: 800; }
+  .stat-mini-lbl { font-size: 12px; color: var(--text-muted); }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1s ease;
+  }
+
+  /* ===== PRODUCTS / INVENTORY ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .product-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .product-img {
+    width: 100%;
+    height: 100px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .product-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .product-cat { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 16px; font-weight: 800; color: var(--accent); }
+  .product-stock { font-size: 12px; }
+
+  /* ===== HR / EMPLOYEES ===== */
+  .employees-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .emp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .emp-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+  .emp-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .emp-name { font-weight: 700; font-size: 15px; }
+  .emp-role { font-size: 12px; color: var(--text-muted); margin-top: 3px; margin-bottom: 12px; }
+  .emp-stats { display: flex; justify-content: center; gap: 20px; }
+  .emp-stat { font-size: 12px; color: var(--text-muted); text-align: center; }
+  .emp-stat b { display: block; font-size: 16px; font-weight: 700; color: var(--text); }
+
+  /* ===== FINANCE SPECIFIC ===== */
+  .finance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .transaction-item:last-child { border-bottom: none; }
+  .t-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .t-info { flex: 1; }
+  .t-name { font-size: 13px; font-weight: 600; }
+  .t-date { font-size: 11px; color: var(--text-muted); }
+  .t-amount { font-weight: 800; font-size: 15px; }
+  .t-amount.in { color: var(--accent3); }
+  .t-amount.out { color: var(--danger); }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .charts-grid, .finance-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fas fa-layer-group"></i></div>
+    <div>
+      <div class="logo-text">ProERP</div>
+      <div class="logo-sub">نظام إدارة الأعمال</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">الرئيسية</div>
+    <div class="nav-item active" onclick="navigate(this, 'dashboard')">
+      <span class="icon"><i class="fas fa-chart-pie"></i></span> لوحة التحكم
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">إدارة الأعمال</div>
+    <div class="nav-item" id="nav-sales" onclick="navigate(this, 'sales')">
+      <span class="icon"><i class="fas fa-shopping-cart"></i></span> المبيعات
+      <span class="nav-badge">12</span>
+    </div>
+    <div class="nav-item" onclick="navigate(this, 'inventory')">
+      <span class="icon"><i class="fas fa-boxes"></i></span> المخزون
+    </div>
+    <div class="nav-item" onclick="navigate(this, 'finance')">
+      <span class="icon"><i class="fas fa-coins"></i></span> المالية والمحاسبة
+    </div>
+    <div class="nav-item" onclick="navigate(this, 'hr')">
+      <span class="icon"><i class="fas fa-users"></i></span> الموارد البشرية
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">التشغيل</div>
+    <div class="nav-item" onclick="navigate(this, 'projects')">
+      <span class="icon"><i class="fas fa-project-diagram"></i></span> المشاريع
+    </div>
+    <div class="nav-item" onclick="navigate(this, 'customers')">
+      <span class="icon"><i class="fas fa-address-card"></i></span> العملاء (CRM)
+    </div>
+    <div class="nav-item" onclick="navigate(this, 'reports')">
+      <span class="icon"><i class="fas fa-file-chart-line"></i></span> التقارير
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">النظام</div>
+    <div class="nav-item" onclick="navigate(this, 'settings')">
+      <span class="icon"><i class="fas fa-cog"></i></span> الإعدادات
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">أم</div>
+    <div>
+      <div class="user-name">أحمد المنصور</div>
+      <div class="user-role">مدير النظام</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="pageTitle">لوحة التحكم</div>
+    <div class="search-bar">
+      <i class="fas fa-search" style="color:var(--text-muted)"></i>
+      <input type="text" placeholder="بحث في النظام...">
+    </div>
+    <div class="topbar-actions">
+      <button id="langToggle" class="icon-btn" style="font-weight:700; font-family:'Cairo'; border:none; outline:none;" title="Translate">EN</button>
+      <div class="icon-btn"><i class="fas fa-bell"></i><div class="dot"></div></div>
+      <div class="icon-btn"><i class="fas fa-envelope"></i></div>
+      <div class="icon-btn"><i class="fas fa-expand"></i></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ========= DASHBOARD ========= -->
+    <div class="page active" id="dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card blue">
+          <div class="kpi-icon"><i class="fas fa-dollar-sign"></i></div>
+          <div class="kpi-label">إجمالي الإيرادات</div>
+          <div class="kpi-value">٢٤٧,٥٠٠</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ١٨٪ مقارنة بالشهر الماضي</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-icon"><i class="fas fa-shopping-bag"></i></div>
+          <div class="kpi-label">الطلبات الجديدة</div>
+          <div class="kpi-value">١,٢٤٨</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ٧٪ مقارنة بالشهر الماضي</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon"><i class="fas fa-users"></i></div>
+          <div class="kpi-label">إجمالي العملاء</div>
+          <div class="kpi-value">٤,٣٢١</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ١٢٪ مقارنة بالشهر الماضي</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-icon"><i class="fas fa-boxes"></i></div>
+          <div class="kpi-label">منتجات المخزون</div>
+          <div class="kpi-value">٨٧٢</div>
+          <div class="kpi-change down"><i class="fas fa-arrow-down"></i> ٣٪ انخفاض</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">تحليل المبيعات والمصروفات</div>
+              <div class="card-subtitle">آخر ٧ أشهر</div>
+            </div>
+            <button class="btn-sm">تصدير</button>
+          </div>
+          <div style="display:flex;gap:16px;margin-bottom:16px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px">
+              <div style="width:12px;height:12px;border-radius:3px;background:var(--accent)"></div> المبيعات
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px">
+              <div style="width:12px;height:12px;border-radius:3px;background:var(--accent2)"></div> المصروفات
+            </div>
+          </div>
+          <div class="chart-bars" id="mainChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">توزيع المبيعات</div>
+              <div class="card-subtitle">حسب الفئة</div>
+            </div>
+          </div>
+          <div class="donut-container">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--border)" stroke-width="16"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--accent)" stroke-width="16"
+                stroke-dasharray="115 174" stroke-dashoffset="29" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--accent2)" stroke-width="16"
+                stroke-dasharray="75 214" stroke-dashoffset="-86" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--accent3)" stroke-width="16"
+                stroke-dasharray="55 234" stroke-dashoffset="-161" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--accent4)" stroke-width="16"
+                stroke-dasharray="44 245" stroke-dashoffset="-216" transform="rotate(-90 60 60)"/>
+              <text x="60" y="55" text-anchor="middle" fill="var(--text)" font-size="14" font-family="Cairo" font-weight="800">٦٥٪</text>
+              <text x="60" y="70" text-anchor="middle" fill="var(--text-muted)" font-size="8" font-family="Cairo">إجمالي</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>إلكترونيات<span class="legend-val">٤٠٪</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>ملابس<span class="legend-val">٢٦٪</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div>طعام<span class="legend-val">١٩٪</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent4)"></div>أخرى<span class="legend-val">١٥٪</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">آخر الطلبات</div>
+              <div class="card-subtitle">٥ طلبات حديثة</div>
+            </div>
+            <button class="btn-sm" onclick="navigate(document.getElementById('nav-sales'),'sales')">عرض الكل</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>رقم الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>#٢٠٢٤-٠٠١</td><td><span class="avatar-sm">سع</span>سعد العمري</td><td>٤,٢٠٠ دج</td><td><span class="badge badge-green">مكتمل</span></td></tr>
+                <tr><td>#٢٠٢٤-٠٠٢</td><td><span class="avatar-sm">نو</span>نورة الزهراني</td><td>١,٨٥٠ دج</td><td><span class="badge badge-blue">قيد التنفيذ</span></td></tr>
+                <tr><td>#٢٠٢٤-٠٠٣</td><td><span class="avatar-sm">خا</span>خالد الحربي</td><td>٦,٧٠٠ دج</td><td><span class="badge badge-orange">معلق</span></td></tr>
+                <tr><td>#٢٠٢٤-٠٠٤</td><td><span class="avatar-sm">ري</span>ريم السالم</td><td>٣,١٠٠ دج</td><td><span class="badge badge-green">مكتمل</span></td></tr>
+                <tr><td>#٢٠٢٤-٠٠٥</td><td><span class="avatar-sm">عم</span>عمر الغامدي</td><td>٩,٤٠٠ دج</td><td><span class="badge badge-red">ملغي</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">المهام اليومية</div></div>
+          <div class="task-list">
+            <div class="task-item">
+              <div class="task-check done"><i class="fas fa-check" style="font-size:9px"></i></div>
+              <div class="task-text done-text">مراجعة تقرير المبيعات الأسبوعي</div>
+              <span class="badge badge-green task-priority">مكتمل</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check done"><i class="fas fa-check" style="font-size:9px"></i></div>
+              <div class="task-text done-text">تحديث بيانات المخزون</div>
+              <span class="badge badge-green task-priority">مكتمل</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check"></div>
+              <div class="task-text">اجتماع مع فريق المبيعات</div>
+              <span class="badge badge-orange task-priority">عاجل</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check"></div>
+              <div class="task-text">مراجعة طلبات الموردين</div>
+              <span class="badge badge-blue task-priority">عادي</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check"></div>
+              <div class="task-text">إعداد تقرير الربع الثالث</div>
+              <span class="badge badge-red task-priority">مهم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= SALES ========= -->
+    <div class="page" id="sales">
+      <div class="section-header">
+        <div>
+          <div class="section-title">إدارة المبيعات</div>
+          <div class="section-sub">متابعة الطلبات والفواتير</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> طلب جديد</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(0,212,255,0.15);color:var(--accent)"><i class="fas fa-shopping-cart"></i></div>
+          <div><div class="stat-mini-val">١٢٤</div><div class="stat-mini-lbl">طلبات هذا الشهر</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-check-circle"></i></div>
+          <div><div class="stat-mini-val">٩٨</div><div class="stat-mini-lbl">طلبات مكتملة</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(245,158,11,0.15);color:var(--accent4)"><i class="fas fa-clock"></i></div>
+          <div><div class="stat-mini-val">٢٦</div><div class="stat-mini-lbl">قيد التنفيذ</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">جميع الطلبات</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm">تصفية</button>
+            <button class="btn-sm">تصدير Excel</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>رقم الطلب</th><th>العميل</th><th>التاريخ</th><th>المنتجات</th><th>المبلغ الإجمالي</th><th>طريقة الدفع</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>#٢٠٢٤-٠٠١</td><td>سعد العمري</td><td>٢٠٢٤/٣/١٥</td><td>٣ منتجات</td><td>٤,٢٠٠ دج</td><td>بطاقة ائتمان</td><td><span class="badge badge-green">مكتمل</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٢</td><td>نورة الزهراني</td><td>٢٠٢٤/٣/١٤</td><td>١ منتج</td><td>١,٨٥٠ دج</td><td>تحويل بنكي</td><td><span class="badge badge-blue">قيد التنفيذ</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٣</td><td>خالد الحربي</td><td>٢٠٢٤/٣/١٤</td><td>٥ منتجات</td><td>٦,٧٠٠ دج</td><td>نقداً</td><td><span class="badge badge-orange">معلق</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٤</td><td>ريم السالم</td><td>٢٠٢٤/٣/١٣</td><td>٢ منتجات</td><td>٣,١٠٠ دج</td><td>بطاقة ائتمان</td><td><span class="badge badge-green">مكتمل</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٥</td><td>عمر الغامدي</td><td>٢٠٢٤/٣/١٢</td><td>٧ منتجات</td><td>٩,٤٠٠ دج</td><td>تحويل بنكي</td><td><span class="badge badge-red">ملغي</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٦</td><td>فاطمة المطيري</td><td>٢٠٢٤/٣/١٢</td><td>٤ منتجات</td><td>٥,٥٠٠ دج</td><td>نقداً</td><td><span class="badge badge-green">مكتمل</span></td></tr>
+              <tr><td>#٢٠٢٤-٠٠٧</td><td>علي الشمري</td><td>٢٠٢٤/٣/١١</td><td>٢ منتجات</td><td>٢,٨٠٠ دج</td><td>بطاقة ائتمان</td><td><span class="badge badge-blue">قيد التنفيذ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= INVENTORY ========= -->
+    <div class="page" id="inventory">
+      <div class="section-header">
+        <div>
+          <div class="section-title">إدارة المخزون</div>
+          <div class="section-sub">متابعة المنتجات والمستودعات</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> إضافة منتج</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(0,212,255,0.15);color:var(--accent)"><i class="fas fa-boxes"></i></div>
+          <div><div class="stat-mini-val">٨٧٢</div><div class="stat-mini-lbl">إجمالي المنتجات</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(239,68,68,0.15);color:var(--danger)"><i class="fas fa-exclamation-triangle"></i></div>
+          <div><div class="stat-mini-val">١٨</div><div class="stat-mini-lbl">نفاذ المخزون</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-warehouse"></i></div>
+          <div><div class="stat-mini-val">٣</div><div class="stat-mini-lbl">مستودعات نشطة</div></div>
+        </div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">💻</div>
+          <div class="product-name">لابتوب برو ١٦</div>
+          <div class="product-cat">إلكترونيات</div>
+          <div class="product-footer">
+            <div class="product-price">٨٥,٠٠٠ دج</div>
+            <span class="badge badge-green">المخزون: ٤٥</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">📱</div>
+          <div class="product-name">هاتف سمارت X</div>
+          <div class="product-cat">إلكترونيات</div>
+          <div class="product-footer">
+            <div class="product-price">٣٥,٠٠٠ دج</div>
+            <span class="badge badge-orange">المخزون: ١٢</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:20%;background:var(--accent4)"></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🖥️</div>
+          <div class="product-name">شاشة ٢٧ بوصة</div>
+          <div class="product-cat">إلكترونيات</div>
+          <div class="product-footer">
+            <div class="product-price">٤٢,٠٠٠ دج</div>
+            <span class="badge badge-green">المخزون: ٣٠</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">⌨️</div>
+          <div class="product-name">لوحة مفاتيح ميكانيكية</div>
+          <div class="product-cat">ملحقات</div>
+          <div class="product-footer">
+            <div class="product-price">٨,٥٠٠ دج</div>
+            <span class="badge badge-red">نفاذ قريب: ٣</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--danger)"></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🖨️</div>
+          <div class="product-name">طابعة ليزر ملونة</div>
+          <div class="product-cat">مكتبيات</div>
+          <div class="product-footer">
+            <div class="product-price">٢٢,٠٠٠ دج</div>
+            <span class="badge badge-green">المخزون: ٢٠</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">📷</div>
+          <div class="product-name">كاميرا احترافية</div>
+          <div class="product-cat">تصوير</div>
+          <div class="product-footer">
+            <div class="product-price">١٢٥,٠٠٠ دج</div>
+            <span class="badge badge-green">المخزون: ٨</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= FINANCE ========= -->
+    <div class="page" id="finance">
+      <div class="section-header">
+        <div>
+          <div class="section-title">المالية والمحاسبة</div>
+          <div class="section-sub">الإيرادات والمصروفات والتقارير المالية</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> إضافة معاملة</button>
+      </div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi-card green">
+          <div class="kpi-icon"><i class="fas fa-arrow-down"></i></div>
+          <div class="kpi-label">إجمالي الإيرادات</div>
+          <div class="kpi-value" style="font-size:20px">٢٤٧,٥٠٠ دج</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ١٨٪</div>
+        </div>
+        <div class="kpi-card" style="border-color:var(--border)">
+          <div class="kpi-icon" style="background:rgba(239,68,68,0.15);color:var(--danger)"><i class="fas fa-arrow-up"></i></div>
+          <div class="kpi-label">إجمالي المصروفات</div>
+          <div class="kpi-value" style="font-size:20px">١٣٨,٢٠٠ دج</div>
+          <div class="kpi-change down"><i class="fas fa-arrow-up"></i> ٥٪</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="kpi-label">صافي الربح</div>
+          <div class="kpi-value" style="font-size:20px">١٠٩,٣٠٠ دج</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ٢٢٪</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-icon"><i class="fas fa-percentage"></i></div>
+          <div class="kpi-label">هامش الربح</div>
+          <div class="kpi-value" style="font-size:20px">٤٤.١٪</div>
+          <div class="kpi-change up"><i class="fas fa-arrow-up"></i> ٣٪</div>
+        </div>
+      </div>
+      <div class="finance-grid">
+        <div class="card">
+          <div class="card-header"><div class="card-title">آخر المعاملات</div></div>
+          <div>
+            <div class="transaction-item">
+              <div class="t-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-arrow-down"></i></div>
+              <div class="t-info"><div class="t-name">مبيعات إلكترونيات</div><div class="t-date">٢٠٢٤/٣/١٥</div></div>
+              <div class="t-amount in">+١٢,٥٠٠ دج</div>
+            </div>
+            <div class="transaction-item">
+              <div class="t-icon" style="background:rgba(239,68,68,0.15);color:var(--danger)"><i class="fas fa-arrow-up"></i></div>
+              <div class="t-info"><div class="t-name">رواتب الموظفين</div><div class="t-date">٢٠٢٤/٣/١٤</div></div>
+              <div class="t-amount out">-٤٥,٠٠٠ دج</div>
+            </div>
+            <div class="transaction-item">
+              <div class="t-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-arrow-down"></i></div>
+              <div class="t-info"><div class="t-name">مبيعات ملابس</div><div class="t-date">٢٠٢٤/٣/١٣</div></div>
+              <div class="t-amount in">+٧,٨٠٠ دج</div>
+            </div>
+            <div class="transaction-item">
+              <div class="t-icon" style="background:rgba(239,68,68,0.15);color:var(--danger)"><i class="fas fa-arrow-up"></i></div>
+              <div class="t-info"><div class="t-name">إيجار المستودع</div><div class="t-date">٢٠٢٤/٣/١٢</div></div>
+              <div class="t-amount out">-١٨,٠٠٠ دج</div>
+            </div>
+            <div class="transaction-item">
+              <div class="t-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-arrow-down"></i></div>
+              <div class="t-info"><div class="t-name">مبيعات متنوعة</div><div class="t-date">٢٠٢٤/٣/١١</div></div>
+              <div class="t-amount in">+٣,٢٠٠ دج</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">توزيع المصروفات</div></div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+                <span>الرواتب والأجور</span><span style="color:var(--accent)">٤٥٪</span>
+              </div>
+              <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:45%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+                <span>الإيجارات والمرافق</span><span style="color:var(--accent2)">٢٠٪</span>
+              </div>
+              <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:20%;background:var(--accent2)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+                <span>التسويق والإعلانات</span><span style="color:var(--accent3)">١٨٪</span>
+              </div>
+              <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:18%;background:var(--accent3)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+                <span>الصيانة والتشغيل</span><span style="color:var(--accent4)">١٢٪</span>
+              </div>
+              <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:12%;background:var(--accent4)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+                <span>أخرى</span><span style="color:var(--text-muted)">٥٪</span>
+              </div>
+              <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:5%;background:var(--text-muted)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= HR ========= -->
+    <div class="page" id="hr">
+      <div class="section-header">
+        <div>
+          <div class="section-title">الموارد البشرية</div>
+          <div class="section-sub">إدارة الموظفين والرواتب</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> إضافة موظف</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(124,58,237,0.15);color:var(--accent2)"><i class="fas fa-users"></i></div>
+          <div><div class="stat-mini-val">٤٨</div><div class="stat-mini-lbl">إجمالي الموظفين</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(16,185,129,0.15);color:var(--accent3)"><i class="fas fa-user-check"></i></div>
+          <div><div class="stat-mini-val">٤٥</div><div class="stat-mini-lbl">موظفون نشطون</div></div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-icon" style="background:rgba(245,158,11,0.15);color:var(--accent4)"><i class="fas fa-user-clock"></i></div>
+          <div><div class="stat-mini-val">٣</div><div class="stat-mini-lbl">في إجازة</div></div>
+        </div>
+      </div>
+      <div class="employees-grid">
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#00d4ff,#7c3aed)">أم</div>
+          <div class="emp-name">أحمد المنصور</div>
+          <div class="emp-role">مدير النظام</div>
+          <span class="badge badge-green" style="margin-bottom:12px">نشط</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٥</b>سنوات</div>
+            <div class="emp-stat"><b>٩٥٪</b>الأداء</div>
+          </div>
+        </div>
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#10b981,#00d4ff)">سا</div>
+          <div class="emp-name">سارة الأحمدي</div>
+          <div class="emp-role">مديرة المبيعات</div>
+          <span class="badge badge-green" style="margin-bottom:12px">نشط</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٣</b>سنوات</div>
+            <div class="emp-stat"><b>٩٨٪</b>الأداء</div>
+          </div>
+        </div>
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">مح</div>
+          <div class="emp-name">محمد العلوي</div>
+          <div class="emp-role">محاسب رئيسي</div>
+          <span class="badge badge-green" style="margin-bottom:12px">نشط</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٧</b>سنوات</div>
+            <div class="emp-stat"><b>٩٢٪</b>الأداء</div>
+          </div>
+        </div>
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#7c3aed,#f59e0b)">لي</div>
+          <div class="emp-name">ليلى الشريف</div>
+          <div class="emp-role">مديرة الموارد البشرية</div>
+          <span class="badge badge-orange" style="margin-bottom:12px">إجازة</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٤</b>سنوات</div>
+            <div class="emp-stat"><b>٨٩٪</b>الأداء</div>
+          </div>
+        </div>
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#ef4444,#7c3aed)">يو</div>
+          <div class="emp-name">يوسف الكريم</div>
+          <div class="emp-role">مطور برمجيات</div>
+          <span class="badge badge-green" style="margin-bottom:12px">نشط</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٢</b>سنوات</div>
+            <div class="emp-stat"><b>٩٦٪</b>الأداء</div>
+          </div>
+        </div>
+        <div class="emp-card">
+          <div class="emp-avatar" style="background:linear-gradient(135deg,#00d4ff,#10b981)">هد</div>
+          <div class="emp-name">هدى السعيد</div>
+          <div class="emp-role">مديرة التسويق</div>
+          <span class="badge badge-green" style="margin-bottom:12px">نشط</span>
+          <div class="emp-stats">
+            <div class="emp-stat"><b>٦</b>سنوات</div>
+            <div class="emp-stat"><b>٩٤٪</b>الأداء</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= PROJECTS ========= -->
+    <div class="page" id="projects">
+      <div class="section-header">
+        <div>
+          <div class="section-title">إدارة المشاريع</div>
+          <div class="section-sub">متابعة المشاريع والمهام</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> مشروع جديد</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>اسم المشروع</th><th>المسؤول</th><th>تاريخ البداية</th><th>تاريخ الانتهاء</th><th>الميزانية</th><th>التقدم</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>تطوير موقع الشركة</b></td>
+                <td>يوسف الكريم</td>
+                <td>٢٠٢٤/١/١</td>
+                <td>٢٠٢٤/٤/٣٠</td>
+                <td>١٢٠,٠٠٠ دج</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+                    <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:75%"></div></div>
+                    <span style="font-size:12px;color:var(--accent)">٧٥٪</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-blue">جارٍ</span></td>
+              </tr>
+              <tr>
+                <td><b>تطبيق الجوال</b></td>
+                <td>سارة الأحمدي</td>
+                <td>٢٠٢٤/٢/١</td>
+                <td>٢٠٢٤/٦/٣٠</td>
+                <td>٢٥٠,٠٠٠ دج</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+                    <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:40%"></div></div>
+                    <span style="font-size:12px;color:var(--accent)">٤٠٪</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-blue">جارٍ</span></td>
+              </tr>
+              <tr>
+                <td><b>تجديد المستودع</b></td>
+                <td>محمد العلوي</td>
+                <td>٢٠٢٣/١٠/١</td>
+                <td>٢٠٢٤/١/٣١</td>
+                <td>٨٠,٠٠٠ دج</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+                    <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:100%;background:var(--accent3)"></div></div>
+                    <span style="font-size:12px;color:var(--accent3)">١٠٠٪</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-green">مكتمل</span></td>
+              </tr>
+              <tr>
+                <td><b>حملة تسويقية Q2</b></td>
+                <td>هدى السعيد</td>
+                <td>٢٠٢٤/٤/١</td>
+                <td>٢٠٢٤/٦/٣٠</td>
+                <td>٦٠,٠٠٠ دج</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+                    <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:10%;background:var(--accent4)"></div></div>
+                    <span style="font-size:12px;color:var(--accent4)">١٠٪</span>
+                  </div>
+                </td>
+                <td><span class="badge badge-orange">مخطط</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= CUSTOMERS ========= -->
+    <div class="page" id="customers">
+      <div class="section-header">
+        <div>
+          <div class="section-title">إدارة العملاء (CRM)</div>
+          <div class="section-sub">قاعدة بيانات العملاء والتواصل</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-plus"></i> عميل جديد</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>العميل</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>المدينة</th><th>إجمالي الطلبات</th><th>التقييم</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td><span class="avatar-sm">سع</span>سعد العمري</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e291838386a2878f838b8ecc818d8f">[email&#160;protected]</a></td><td>٠٥٥١٢٣٤٥٦٧</td><td>الجزائر</td><td>٨ طلبات</td><td>⭐⭐⭐⭐⭐</td><td><span class="badge badge-green">VIP</span></td></tr>
+              <tr><td><span class="avatar-sm">نو</span>نورة الزهراني</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a0cecfd5d2c1e0c5cdc1c9cc8ec3cfcd">[email&#160;protected]</a></td><td>٠٥٦٩٨٧٦٥٤٣</td><td>وهران</td><td>٣ طلبات</td><td>⭐⭐⭐⭐</td><td><span class="badge badge-blue">نشط</span></td></tr>
+              <tr><td><span class="avatar-sm">خا</span>خالد الحربي</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5b30333a37323f1b3e363a323775383436">[email&#160;protected]</a></td><td>٠٥٤٣٢١٠٩٨٧</td><td>قسنطينة</td><td>١٢ طلب</td><td>⭐⭐⭐⭐⭐</td><td><span class="badge badge-green">VIP</span></td></tr>
+              <tr><td><span class="avatar-sm">ري</span>ريم السالم</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="532136363e13363e323a3f7d303c3e">[email&#160;protected]</a></td><td>٠٥٠١٢٣٤٥٦٧</td><td>عنابة</td><td>٥ طلبات</td><td>⭐⭐⭐⭐</td><td><span class="badge badge-blue">نشط</span></td></tr>
+              <tr><td><span class="avatar-sm">عم</span>عمر الغامدي</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e38c8e8291a3868e828a8fcd808c8e">[email&#160;protected]</a></td><td>٠٥٥٩٨٧٦٥٤٣</td><td>الجزائر</td><td>١ طلب</td><td>⭐⭐⭐</td><td><span class="badge badge-orange">جديد</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= REPORTS ========= -->
+    <div class="page" id="reports">
+      <div class="section-header">
+        <div>
+          <div class="section-title">التقارير والتحليلات</div>
+          <div class="section-sub">تقارير شاملة لجميع أقسام الشركة</div>
+        </div>
+        <button class="btn-primary"><i class="fas fa-download"></i> تصدير جميع التقارير</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <div class="card" style="cursor:pointer;transition:all 0.2s" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:50px;height:50px;border-radius:12px;background:rgba(0,212,255,0.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-chart-bar"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:15px">تقرير المبيعات الشهري</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px">تحليل مفصل للمبيعات والإيرادات</div>
+            </div>
+            <i class="fas fa-chevron-left" style="margin-right:auto;color:var(--text-muted)"></i>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;transition:all 0.2s" onmouseenter="this.style.borderColor='var(--accent2)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:50px;height:50px;border-radius:12px;background:rgba(124,58,237,0.15);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-users"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:15px">تقرير الموارد البشرية</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px">أداء الموظفين والرواتب</div>
+            </div>
+            <i class="fas fa-chevron-left" style="margin-right:auto;color:var(--text-muted)"></i>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;transition:all 0.2s" onmouseenter="this.style.borderColor='var(--accent3)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:50px;height:50px;border-radius:12px;background:rgba(16,185,129,0.15);color:var(--accent3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-coins"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:15px">التقرير المالي السنوي</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px">الميزانية العمومية والأرباح والخسائر</div>
+            </div>
+            <i class="fas fa-chevron-left" style="margin-right:auto;color:var(--text-muted)"></i>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;transition:all 0.2s" onmouseenter="this.style.borderColor='var(--accent4)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:50px;height:50px;border-radius:12px;background:rgba(245,158,11,0.15);color:var(--accent4);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-boxes"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:15px">تقرير المخزون</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px">مستويات المخزون وحركة البضاعة</div>
+            </div>
+            <i class="fas fa-chevron-left" style="margin-right:auto;color:var(--text-muted)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= SETTINGS ========= -->
+    <div class="page" id="settings">
+      <div class="section-header">
+        <div>
+          <div class="section-title">إعدادات النظام</div>
+          <div class="section-sub">تخصيص وإعداد نظام ERP</div>
+        </div>
+        <button id="saveSettingsBtn" class="btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:20px">معلومات الشركة</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">اسم الشركة</label>
+              <input type="text" id="compName" value="شركة الأعمال المتكاملة" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">البريد الإلكتروني</label>
+              <input type="email" id="compEmail" value="info@company.dz" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">العنوان</label>
+              <input type="text" id="compAddress" value="وهران، الجزائر" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none">
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:20px">إعدادات النظام</div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:10px">
+              <div><div style="font-size:14px;font-weight:600">الوضع الليلي</div><div style="font-size:12px;color:var(--text-muted)">تفعيل المظهر الداكن</div></div>
+              <div class="toggle-switch active" id="darkModeToggle" style="width:44px;height:24px;border-radius:12px;background:var(--accent);cursor:pointer;position:relative"><div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;right:3px;transition:all 0.2s"></div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:10px">
+              <div><div style="font-size:14px;font-weight:600">الإشعارات</div><div style="font-size:12px;color:var(--text-muted)">استقبال تنبيهات النظام</div></div>
+              <div class="toggle-switch active" style="width:44px;height:24px;border-radius:12px;background:var(--accent);cursor:pointer;position:relative"><div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;right:3px;transition:all 0.2s"></div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:10px">
+              <div><div style="font-size:14px;font-weight:600">النسخ الاحتياطي التلقائي</div><div style="font-size:12px;color:var(--text-muted)">كل ٢٤ ساعة</div></div>
+              <div class="toggle-switch" style="width:44px;height:24px;border-radius:12px;background:var(--border);cursor:pointer;position:relative"><div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;transition:all 0.2s"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" style="position:fixed; bottom:20px; left:20px; display:flex; flex-direction:column; gap:10px; z-index:9999;"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ==========================================
+  // 1. I18N (INTERNATIONALIZATION) SYSTEM
+  // ==========================================
+  const translations = {
+    "نظام ERP | إدارة الأعمال المتكاملة": "ERP System | Integrated Business Management",
+    "نظام إدارة الأعمال": "Business Management System",
+    "الرئيسية": "Main",
+    "لوحة التحكم": "Dashboard",
+    "إدارة الأعمال": "Business Management",
+    "المبيعات": "Sales",
+    "المخزون": "Inventory",
+    "المالية والمحاسبة": "Finance & Accounting",
+    "الموارد البشرية": "Human Resources",
+    "التشغيل": "Operations",
+    "المشاريع": "Projects",
+    "العملاء (CRM)": "Customers (CRM)",
+    "التقارير": "Reports",
+    "النظام": "System",
+    "الإعدادات": "Settings",
+    "أحمد المنصور": "Ahmed Al-Mansour",
+    "مدير النظام": "System Admin",
+    "بحث في النظام...": "Search in system...",
+
+    // KPI Dashboard
+    "إجمالي الإيرادات": "Total Revenue",
+    "مقارنة بالشهر الماضي": "vs last month",
+    "الطلبات الجديدة": "New Orders",
+    "إجمالي العملاء": "Total Customers",
+    "منتجات المخزون": "Inventory Products",
+    "انخفاض": "Decrease",
+    "تحليل المبيعات والمصروفات": "Sales & Expenses Analysis",
+    "آخر ٧ أشهر": "Last 7 Months",
+    "تصدير": "Export",
+    "المصروفات": "Expenses",
+    "توزيع المبيعات": "Sales Distribution",
+    "حسب الفئة": "By Category",
+    "إلكترونيات": "Electronics",
+    "ملابس": "Clothing",
+    "طعام": "Food",
+    "أخرى": "Others",
+    "إجمالي": "Total",
+    "آخر الطلبات": "Latest Orders",
+    "٥ طلبات حديثة": "5 Recent Orders",
+    "عرض الكل": "View All",
+
+    // Tables
+    "رقم الطلب": "Order ID",
+    "العميل": "Customer",
+    "المبلغ": "Amount",
+    "الحالة": "Status",
+    "مكتمل": "Completed",
+    "قيد التنفيذ": "In Progress",
+    "معلق": "Pending",
+    "ملغي": "Cancelled",
+
+    // Tasks & Buttons
+    "المهام اليومية": "Daily Tasks",
+    "مراجعة تقرير المبيعات الأسبوعي": "Review Weekly Sales Report",
+    "تحديث بيانات المخزون": "Update Inventory Data",
+    "اجتماع مع فريق المبيعات": "Meeting with Sales Team",
+    "مراجعة طلبات الموردين": "Review Vendor Requests",
+    "إعداد تقرير الربع الثالث": "Prepare Q3 Report",
+    "عاجل": "Urgent",
+    "عادي": "Normal",
+    "مهم": "Important",
+
+    // Sales Page
+    "إدارة المبيعات": "Sales Management",
+    "متابعة الطلبات والفواتير": "Track Orders & Invoices",
+    "طلب جديد": "New Order",
+    "طلبات هذا الشهر": "Orders this Month",
+    "طلبات مكتملة": "Completed Orders",
+    "تصفية": "Filter",
+    "تصدير Excel": "Export Excel",
+    "التاريخ": "Date",
+    "المنتجات": "Products",
+    "المبلغ الإجمالي": "Total Amount",
+    "طريقة الدفع": "Payment Method",
+    "بطاقة ائتمان": "Credit Card",
+    "تحويل بنكي": "Bank Transfer",
+    "نقداً": "Cash",
+
+    // Inventory
+    "إدارة المخزون": "Inventory Management",
+    "متابعة المنتجات والمستودعات": "Track Products & Warehouses",
+    "إضافة منتج": "Add Product",
+    "إجمالي المنتجات": "Total Products",
+    "نفاذ المخزون": "Out of Stock",
+    "مستودعات نشطة": "Active Warehouses",
+    "المخزون:": "Stock:",
+    "نفاذ قريب:": "Low Stock:",
+    "لابتوب برو ١٦": "Laptop Pro 16",
+    "هاتف سمارت X": "Smartphone X",
+    "شاشة ٢٧ بوصة": "Monitor 27 inch",
+    "لوحة مفاتيح ميكانيكية": "Mech Keyboard",
+    "طابعة ليزر ملونة": "Color Laser Printer",
+    "كاميرا احترافية": "Pro Camera",
+    "ملحقات": "Accessories",
+    "مكتبيات": "Office",
+    "تصوير": "Photography",
+
+    // Finance Page
+    "الإيرادات والمصروفات والتقارير المالية": "Revenue, Expenses & Financial Reports",
+    "إضافة معاملة": "Add Transaction",
+    "إجمالي المصروفات": "Total Expenses",
+    "صافي الربح": "Net Profit",
+    "هامش الربح": "Profit Margin",
+    "آخر المعاملات": "Latest Transactions",
+    "مبيعات إلكترونيات": "Electronics Sales",
+    "رواتب الموظفين": "Employee Salaries",
+    "مبيعات ملابس": "Clothing Sales",
+    "إيجار المستودع": "Warehouse Rent",
+    "مبيعات متنوعة": "Misc Sales",
+    "توزيع المصروفات": "Expenses Distribution",
+    "الرواتب والأجور": "Salaries & Wages",
+    "الإيجارات والمرافق": "Rent & Utilities",
+    "التسويق والإعلانات": "Marketing & Ads",
+    "الصيانة والتشغيل": "Maintenance & Operations",
+
+    // HR Page
+    "إدارة الموظفين والرواتب": "Manage Employees & Salaries",
+    "إضافة موظف": "Add Employee",
+    "إجمالي الموظفين": "Total Employees",
+    "موظفون نشطون": "Active Employees",
+    "في إجازة": "On Leave",
+    "نشط": "Active",
+    "إجازة": "Leave",
+    "الأداء": "Performance",
+    "سنوات": "Years",
+    "سارة الأحمدي": "Sarah Al-Ahmadi",
+    "مديرة المبيعات": "Sales Manager",
+    "محمد العلوي": "Mohammed Al-Alawi",
+    "محاسب رئيسي": "Chief Accountant",
+    "ليلى الشريف": "Layla Al-Sharif",
+    "مديرة الموارد البشرية": "HR Manager",
+    "يوسف الكريم": "Youssef Al-Karim",
+    "مطور برمجيات": "Software Developer",
+    "هدى السعيد": "Huda Al-Saeed",
+    "مديرة التسويق": "Marketing Manager",
+
+    // Projects
+    "إدارة المشاريع": "Project Management",
+    "متابعة المشاريع والمهام": "Track Projects & Tasks",
+    "مشروع جديد": "New Project",
+    "اسم المشروع": "Project Name",
+    "المسؤول": "Assignee",
+    "تاريخ البداية": "Start Date",
+    "تاريخ الانتهاء": "End Date",
+    "الميزانية": "Budget",
+    "التقدم": "Progress",
+    "جارٍ": "In Progress",
+    "مخطط": "Planned",
+    "تطوير موقع الشركة": "Company Website Dev",
+    "تطبيق الجوال": "Mobile App",
+    "تجديد المستودع": "Warehouse Renovation",
+    "حملة تسويقية Q2": "Q2 Marketing Campaign",
+
+    // CRM
+    "قاعدة بيانات العملاء والتواصل": "Customer Database & Communication",
+    "عميل جديد": "New Customer",
+    "البريد الإلكتروني": "Email",
+    "الهاتف": "Phone",
+    "المدينة": "City",
+    "التقييم": "Rating",
+    "جديد": "New",
+    "الجزائر": "Algiers",
+    "وهران": "Oran",
+    "قسنطينة": "Constantine",
+    "عنابة": "Annaba",
+
+    // Reports
+    "التقارير والتحليلات": "Reports & Analytics",
+    "تقارير شاملة لجميع أقسام الشركة": "Comprehensive Reports for All Departments",
+    "تصدير جميع التقارير": "Export All Reports",
+    "تقرير المبيعات الشهري": "Monthly Sales Report",
+    "تحليل مفصل للمبيعات والإيرادات": "Detailed Sales & Revenue Analysis",
+    "تقرير الموارد البشرية": "HR Report",
+    "أداء الموظفين والرواتب": "Employee Performance & Salaries",
+    "التقرير المالي السنوي": "Annual Financial Report",
+    "الميزانية العمومية والأرباح والخسائر": "Balance Sheet, Profit & Loss",
+    "تقرير المخزون": "Inventory Report",
+    "مستويات المخزون وحركة البضاعة": "Stock Levels & Goods Movement",
+
+    // Settings
+    "تخصيص وإعداد نظام ERP": "Customize & Configure ERP System",
+    "حفظ التغييرات": "Save Changes",
+    "معلومات الشركة": "Company Information",
+    "اسم الشركة": "Company Name",
+    "العنوان": "Address",
+    "الوضع الليلي": "Dark Mode",
+    "تفعيل المظهر الداكن": "Enable Dark Theme",
+    "الإشعارات": "Notifications",
+    "استقبال تنبيهات النظام": "Receive System Alerts",
+    "النسخ الاحتياطي التلقائي": "Auto Backup",
+    "كل ٢٤ ساعة": "Every 24 Hours",
+    
+    // Partial/Suffixes
+    "مقارنة بالشهر الماضي": "vs last month",
+    "انخفاض": "Decrease"
+  };
+
+  let currentLang = localStorage.getItem('erp_lang') || 'ar';
+  const originalTexts = new Map();
+
+  function updateLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('erp_lang', lang);
+    
+    // Direction and Font Swap
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.style.fontFamily = lang === 'ar' ? "'Cairo', sans-serif" : "'Inter', 'Segoe UI', sans-serif";
+    
+    // Toggle Button state
+    document.getElementById('langToggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+    document.title = lang === 'en' ? "ERP System | Integrated Business Management" : "نظام ERP | إدارة الأعمال المتكاملة";
+
+    // Placeholders
+    document.querySelectorAll('input[placeholder]').forEach(el => {
+      if(!originalTexts.has(el)) originalTexts.set(el, el.placeholder);
+      const orig = originalTexts.get(el);
+      el.placeholder = (lang === 'en' && translations[orig]) ? translations[orig] : orig;
+    });
+
+    // Auto-walk DOM text nodes
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let n;
+    while(n = walk.nextNode()) {
+      let text = n.nodeValue.trim();
+      // Only process valid nodes
+      if(text.length > 0 && n.parentElement.tagName !== 'SCRIPT' && n.parentElement.tagName !== 'STYLE' && n.parentElement.id !== 'langToggle') {
+        if(!originalTexts.has(n)) originalTexts.set(n, text);
+        
+        let orig = originalTexts.get(n);
+        if (lang === 'en') {
+          // Exact Match Priority
+          if(translations[orig]) {
+            n.nodeValue = n.nodeValue.replace(orig, translations[orig]);
+          } else {
+            // Partial Match for dynamic metric labels
+            let replaced = false;
+            Object.keys(translations).forEach(k => {
+              if(!replaced && orig.includes(k) && k.length > 4) {
+                 n.nodeValue = n.nodeValue.replace(k, translations[k]);
+                 replaced = true;
+              }
+            });
+          }
+        } else {
+          n.nodeValue = orig; // Revert to cached original
+        }
+      }
+    }
+    
+    // Refresh Dynamic Page Title tracking
+    const activeNav = document.querySelector('.nav-item.active');
+    if(activeNav) {
+      const titleSpan = activeNav.querySelector('span:not(.icon):not(.nav-badge)') || activeNav;
+      document.getElementById('pageTitle').textContent = titleSpan.textContent.trim();
+    }
+  }
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    updateLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  });
+
+
+  // ==========================================
+  // 2. MODULAR NAVIGATION SYSTEM
+  // ==========================================
+  document.querySelectorAll('.nav-item').forEach(item => {
+    // Port string logic accurately
+    const onclickVal = item.getAttribute('onclick') || '';
+    if(onclickVal) {
+      const pgRegex = /'([^']+)'/;
+      const match = onclickVal.match(pgRegex);
+      if(match) item.dataset.page = match[1];
+      item.removeAttribute('onclick'); // Clean DOM
+    }
+    
+    item.addEventListener('click', function() {
+      // Toggle states
+      document.querySelectorAll('.nav-item, .page').forEach(el => el.classList.remove('active'));
+      this.classList.add('active');
+      const targetPage = document.getElementById(this.dataset.page);
+      if(targetPage) targetPage.classList.add('active');
+      
+      // Update UI Header Title
+      const titleSpan = this.querySelector('span:not(.icon):not(.nav-badge)') || this;
+      document.getElementById('pageTitle').textContent = titleSpan.textContent.trim();
+    });
+  });
+  
+  // Reroute static "View All" Button safely 
+  document.querySelectorAll('button[onclick*="nav-sales"]').forEach(btn => {
+     btn.removeAttribute('onclick');
+     btn.addEventListener('click', () => {
+         const sls = document.getElementById('nav-sales');
+         if(sls) sls.click();
+     });
+  });
+
+  // ==========================================
+  // 3. UI INTERACTIVITY & TOASTS
+  // ==========================================
+  function showToast(msg, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    const bg = type === 'success' ? 'var(--accent3)' : 'var(--danger)';
+    toast.style.cssText = `background:${bg}; color:white; padding:12px 20px; border-radius:8px; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.1); opacity:0; transform:translateY(10px); transition:all 0.3s ease;`;
+    toast.textContent = msg;
+    container.appendChild(toast);
+    
+    setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; }, 10);
+    setTimeout(() => {
+      toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)';
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  // Activate previously inert functional buttons
+  document.querySelectorAll('.btn-primary, .btn-sm').forEach(btn => {
+    if(btn.id !== 'saveSettingsBtn' && !btn.hasAttribute('data-bound')) {
+       btn.setAttribute('data-bound', 'true');
+       btn.addEventListener('click', () => {
+          const actionText = btn.textContent.trim();
+          showToast(currentLang === 'en' ? `Action "${actionText}" simulated.` : `تم تنفيذ الإجراء "${actionText}" بنجاح.`);
+       });
+    }
+  });
+
+  // Task Check Toggles
+  document.querySelectorAll('.task-check').forEach(check => {
+    check.addEventListener('click', () => {
+      const isDone = check.classList.toggle('done');
+      check.innerHTML = isDone ? '<i class="fas fa-check" style="font-size:9px"></i>' : '';
+      const text = check.nextElementSibling;
+      if(text) text.classList.toggle('done-text', isDone);
+    });
+  });
+
+  // Dark Mode & Settings Toggles
+  document.querySelectorAll('.toggle-switch').forEach(toggle => {
+    toggle.addEventListener('click', function() {
+      const isActive = this.classList.toggle('active');
+      const dot = this.firstChild;
+      if (isActive) {
+        this.style.background = 'var(--accent)';
+        dot.style.right = '3px';
+        dot.style.left = 'auto';
+      } else {
+        this.style.background = 'var(--border)';
+        dot.style.left = '3px';
+        dot.style.right = 'auto';
+      }
+      
+      // Execute Dark/Light mode payload
+      if(this.id === 'darkModeToggle') {
+        if(isActive) {
+          document.documentElement.style.setProperty('--bg', '#0a0e1a');
+          document.documentElement.style.setProperty('--surface', '#111827');
+          document.documentElement.style.setProperty('--surface2', '#1a2235');
+          document.documentElement.style.setProperty('--text', '#e2e8f0');
+          document.documentElement.style.setProperty('--border', '#1e2d45');
+        } else {
+          document.documentElement.style.setProperty('--bg', '#f1f5f9');
+          document.documentElement.style.setProperty('--surface', '#ffffff');
+          document.documentElement.style.setProperty('--surface2', '#f8fafc');
+          document.documentElement.style.setProperty('--text', '#0f172a');
+          document.documentElement.style.setProperty('--border', '#cbd5e1');
+        }
+      }
+    });
+  });
+
+  // ==========================================
+  // 4. FORM VALIDATION
+  // ==========================================
+  const saveBtn = document.getElementById('saveSettingsBtn');
+  if(saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const name = document.getElementById('compName');
+      const email = document.getElementById('compEmail');
+      const addr = document.getElementById('compAddress');
+      
+      [name, email, addr].forEach(el => el.style.borderColor = 'var(--border)'); // Clear
+      
+      let isValid = true;
+      if(!name.value.trim()) { name.style.borderColor = 'var(--danger)'; isValid = false; }
+      if(!addr.value.trim()) { addr.style.borderColor = 'var(--danger)'; isValid = false; }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRegex.test(email.value.trim())) { email.style.borderColor = 'var(--danger)'; isValid = false; }
+      
+      if(isValid) {
+        showToast(currentLang === 'en' ? 'Settings Saved Successfully!' : 'تم حفظ الإعدادات بنجاح!');
+      } else {
+        showToast(currentLang === 'en' ? 'Please completely fill all fields.' : 'الرجاء التأكد من صحة وإكمال الحقول.', 'error');
+      }
+    });
+  }
+
+  // ==========================================
+  // 5. CHART & INIT EXECUTION
+  // ==========================================
+  const months = ['سبت','أكت','نوف','ديس','يناير','فبر','مارس'];
+  const sales = [65, 78, 55, 88, 72, 95, 85];
+  const expenses = [45, 52, 48, 60, 55, 70, 62];
+  const chart = document.getElementById('mainChart');
+  if(chart) {
+    months.forEach((m, i) => {
+      const col = document.createElement('div');
+      col.className = 'bar-col';
+      const maxH = 130;
+      const sH = Math.round((sales[i]/100)*maxH);
+      const eH = Math.round((expenses[i]/100)*maxH);
+      col.innerHTML = `
+        <div class="bar-wrap">
+          <div class="bar sales" style="height:${sH}px" title="مبيعات: ${sales[i]}k"></div>
+          <div class="bar expenses" style="height:${eH}px" title="مصروفات: ${expenses[i]}k"></div>
+        </div>
+        <div class="bar-label">${m}</div>`;
+      chart.appendChild(col);
+    });
+  }
+
+  // ==========================================
+  // 6. ARABIC TO WESTERN NUMERALS
+  // ==========================================
+  function convertArabicNumerals(str) {
+    return str.replace(/[٠١٢٣٤٥٦٧٨٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
+  function convertAllNumerals() {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    const nodes = [];
+    let n;
+    while(n = walk.nextNode()) nodes.push(n);
+    nodes.forEach(node => {
+      if(node.parentElement && node.parentElement.tagName !== 'SCRIPT' && node.parentElement.tagName !== 'STYLE') {
+        node.nodeValue = convertArabicNumerals(node.nodeValue);
+      }
+    });
+    // Also convert SVG text elements
+    document.querySelectorAll('text').forEach(el => {
+      el.textContent = convertArabicNumerals(el.textContent);
+    });
+  }
+  convertAllNumerals();
+
+  // ==========================================
+  // 7. EDIT MODALS FOR SALES, FINANCE, INVENTORY
+  // ==========================================
+
+  // Inject modal styles
+  const modalStyle = document.createElement('style');
+  modalStyle.textContent = `
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; width: 520px; max-width: 95vw;
+      max-height: 90vh; overflow-y: auto;
+      animation: modalIn 0.25s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes modalIn { from { transform: scale(0.88) translateY(20px); opacity:0; } to { transform: scale(1); opacity:1; } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .modal-title { font-size: 18px; font-weight: 700; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text-muted); cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { color: var(--danger); border-color: var(--danger); }
+    .form-group { margin-bottom: 16px; }
+    .form-label { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px; }
+    .form-input, .form-select {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; color: var(--text);
+      font-family: 'Cairo', sans-serif; font-size: 14px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--accent); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn-cancel {
+      padding: 10px 22px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--text-muted);
+      font-family: 'Cairo', sans-serif; font-size: 14px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-cancel:hover { border-color: var(--danger); color: var(--danger); }
+    .btn-save {
+      padding: 10px 24px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white; font-family: 'Cairo', sans-serif; font-size: 14px;
+      cursor: pointer; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,212,255,0.3); }
+    .edit-btn-row { display: flex; gap: 6px; }
+    .btn-edit, .btn-delete {
+      padding: 5px 12px; border-radius: 6px; font-size: 12px;
+      font-family: 'Cairo', sans-serif; cursor: pointer; border: 1px solid;
+      transition: all 0.2s;
+    }
+    .btn-edit { background: rgba(0,212,255,0.1); border-color: var(--accent); color: var(--accent); }
+    .btn-edit:hover { background: rgba(0,212,255,0.2); }
+    .btn-delete { background: rgba(239,68,68,0.1); border-color: var(--danger); color: var(--danger); }
+    .btn-delete:hover { background: rgba(239,68,68,0.2); }
+    .section-actions { display: flex; gap: 8px; }
+  `;
+  document.head.appendChild(modalStyle);
+
+  // ---- SALES MODAL ----
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="modalSales">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title"><i class="fas fa-shopping-bag" style="color:var(--accent);margin-left:8px"></i> <span id="modalSalesTitle">طلب جديد</span></div>
+          <button class="modal-close" onclick="closeModal('modalSales')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">رقم الطلب</label>
+            <input class="form-input" id="s_id" placeholder="#2024-00X">
+          </div>
+          <div class="form-group">
+            <label class="form-label">اسم العميل</label>
+            <input class="form-input" id="s_client" placeholder="اسم العميل">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">التاريخ</label>
+            <input class="form-input" id="s_date" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">المبلغ الإجمالي (دج)</label>
+            <input class="form-input" id="s_amount" type="number" placeholder="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">طريقة الدفع</label>
+            <select class="form-select" id="s_payment">
+              <option value="بطاقة ائتمان">بطاقة ائتمان</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+              <option value="نقداً">نقداً</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الحالة</label>
+            <select class="form-select" id="s_status">
+              <option value="مكتمل">مكتمل</option>
+              <option value="قيد التنفيذ">قيد التنفيذ</option>
+              <option value="معلق">معلق</option>
+              <option value="ملغي">ملغي</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المنتجات</label>
+          <input class="form-input" id="s_products" placeholder="مثال: 3 منتجات">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal('modalSales')">إلغاء</button>
+          <button class="btn-save" onclick="saveSalesOrder()"><i class="fas fa-save" style="margin-left:6px"></i> حفظ الطلب</button>
+        </div>
+      </div>
+    </div>
+  `);
+
+  // ---- FINANCE MODAL ----
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="modalFinance">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title"><i class="fas fa-coins" style="color:var(--accent3);margin-left:8px"></i> <span id="modalFinanceTitle">إضافة معاملة مالية</span></div>
+          <button class="modal-close" onclick="closeModal('modalFinance')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">اسم المعاملة</label>
+            <input class="form-input" id="f_name" placeholder="مثال: مبيعات إلكترونيات">
+          </div>
+          <div class="form-group">
+            <label class="form-label">النوع</label>
+            <select class="form-select" id="f_type">
+              <option value="in">إيراد (دخل)</option>
+              <option value="out">مصروف (خروج)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">المبلغ (دج)</label>
+            <input class="form-input" id="f_amount" type="number" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">التاريخ</label>
+            <input class="form-input" id="f_date" type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الفئة</label>
+          <select class="form-select" id="f_cat">
+            <option>مبيعات</option>
+            <option>رواتب</option>
+            <option>إيجارات</option>
+            <option>تسويق</option>
+            <option>صيانة</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ملاحظات</label>
+          <input class="form-input" id="f_notes" placeholder="ملاحظات اختيارية...">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal('modalFinance')">إلغاء</button>
+          <button class="btn-save" onclick="saveTransaction()"><i class="fas fa-save" style="margin-left:6px"></i> حفظ المعاملة</button>
+        </div>
+      </div>
+    </div>
+  `);
+
+  // ---- INVENTORY MODAL ----
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="modalInventory">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title"><i class="fas fa-boxes" style="color:var(--accent4);margin-left:8px"></i> <span id="modalInventoryTitle">إضافة منتج جديد</span></div>
+          <button class="modal-close" onclick="closeModal('modalInventory')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">اسم المنتج</label>
+            <input class="form-input" id="i_name" placeholder="اسم المنتج">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الفئة</label>
+            <select class="form-select" id="i_cat">
+              <option>إلكترونيات</option>
+              <option>ملحقات</option>
+              <option>مكتبيات</option>
+              <option>تصوير</option>
+              <option>ملابس</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">السعر (دج)</label>
+            <input class="form-input" id="i_price" type="number" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الكمية في المخزون</label>
+            <input class="form-input" id="i_qty" type="number" placeholder="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">الحد الأدنى للتنبيه</label>
+            <input class="form-input" id="i_min" type="number" placeholder="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الأيقونة (إيموجي)</label>
+            <input class="form-input" id="i_icon" placeholder="💻">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal('modalInventory')">إلغاء</button>
+          <button class="btn-save" onclick="saveProduct()"><i class="fas fa-save" style="margin-left:6px"></i> حفظ المنتج</button>
+        </div>
+      </div>
+    </div>
+  `);
+
+  // ---- MODAL FUNCTIONS ----
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if(e.target === overlay) overlay.classList.remove('open');
+    });
+  });
+
+  // Wire up the main action buttons
+  const salesBtn = document.querySelector('#sales .btn-primary');
+  if(salesBtn) {
+    salesBtn.removeAttribute('data-bound');
+    salesBtn.onclick = null;
+    salesBtn.addEventListener('click', () => {
+      document.getElementById('modalSalesTitle').textContent = 'طلب جديد';
+      document.getElementById('s_id').value = '#2024-00' + (Math.floor(Math.random()*90)+10);
+      document.getElementById('s_date').value = new Date().toISOString().split('T')[0];
+      openModal('modalSales');
+    }, {once: false});
+  }
+
+  const financeBtn = document.querySelector('#finance .btn-primary');
+  if(financeBtn) {
+    financeBtn.removeAttribute('data-bound');
+    financeBtn.onclick = null;
+    financeBtn.addEventListener('click', () => {
+      document.getElementById('modalFinanceTitle').textContent = 'إضافة معاملة مالية';
+      document.getElementById('f_date').value = new Date().toISOString().split('T')[0];
+      openModal('modalFinance');
+    });
+  }
+
+  const inventoryBtn = document.querySelector('#inventory .btn-primary');
+  if(inventoryBtn) {
+    inventoryBtn.removeAttribute('data-bound');
+    inventoryBtn.onclick = null;
+    inventoryBtn.addEventListener('click', () => {
+      document.getElementById('modalInventoryTitle').textContent = 'إضافة منتج جديد';
+      openModal('modalInventory');
+    });
+  }
+
+  // Add edit/delete buttons to sales table rows
+  const salesTbody = document.querySelector('#sales table tbody');
+  if(salesTbody) {
+    salesTbody.querySelectorAll('tr').forEach(row => {
+      const lastTd = row.lastElementChild;
+      const editTd = document.createElement('td');
+      editTd.innerHTML = `<div class="edit-btn-row">
+        <button class="btn-edit" onclick="editSalesRow(this)"><i class="fas fa-edit"></i> تعديل</button>
+        <button class="btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button>
+      </div>`;
+      row.appendChild(editTd);
+    });
+    // Add Actions header
+    const thead = document.querySelector('#sales table thead tr');
+    if(thead) {
+      const th = document.createElement('th');
+      th.textContent = 'إجراءات';
+      thead.appendChild(th);
+    }
+  }
+
+  // Add edit/delete buttons to finance transactions
+  const transItems = document.querySelectorAll('#finance .transaction-item');
+  transItems.forEach(item => {
+    const btns = document.createElement('div');
+    btns.className = 'edit-btn-row';
+    btns.style.marginRight = 'auto';
+    btns.innerHTML = `
+      <button class="btn-edit" onclick="editTransaction(this)"><i class="fas fa-edit"></i></button>
+      <button class="btn-delete" onclick="this.closest('.transaction-item').remove(); showToast('تم حذف المعاملة')"><i class="fas fa-trash"></i></button>`;
+    item.appendChild(btns);
+  });
+
+  // Add edit/delete buttons to inventory product cards
+  document.querySelectorAll('#inventory .product-card').forEach(card => {
+    const editDiv = document.createElement('div');
+    editDiv.className = 'edit-btn-row';
+    editDiv.style.marginTop = '10px';
+    editDiv.innerHTML = `
+      <button class="btn-edit" style="flex:1" onclick="editProductCard(this)"><i class="fas fa-edit"></i> تعديل</button>
+      <button class="btn-delete" onclick="this.closest('.product-card').remove(); showToast('تم حذف المنتج')"><i class="fas fa-trash"></i></button>`;
+    card.appendChild(editDiv);
+  });
+
+  // SAVE FUNCTIONS
+  function saveSalesOrder() {
+    const id = document.getElementById('s_id').value.trim();
+    const client = document.getElementById('s_client').value.trim();
+    const date = document.getElementById('s_date').value;
+    const amount = document.getElementById('s_amount').value;
+    const payment = document.getElementById('s_payment').value;
+    const status = document.getElementById('s_status').value;
+    const products = document.getElementById('s_products').value || '1 منتج';
+
+    if(!client || !amount) { showToast('يرجى ملء جميع الحقول المطلوبة', 'error'); return; }
+
+    const statusMap = {'مكتمل':'badge-green','قيد التنفيذ':'badge-blue','معلق':'badge-orange','ملغي':'badge-red'};
+    const cls = statusMap[status] || 'badge-blue';
+    
+    const tbody = document.querySelector('#sales table tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${id}</td><td>${client}</td><td>${date}</td>
+      <td>${products}</td><td>${parseInt(amount).toLocaleString()} دج</td>
+      <td>${payment}</td>
+      <td><span class="badge ${cls}">${status}</span></td>
+      <td><div class="edit-btn-row">
+        <button class="btn-edit" onclick="editSalesRow(this)"><i class="fas fa-edit"></i> تعديل</button>
+        <button class="btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button>
+      </div></td>`;
+    tbody.insertBefore(tr, tbody.firstChild);
+    closeModal('modalSales');
+    showToast('تم إضافة الطلب بنجاح ✓');
+  }
+
+  function saveTransaction() {
+    const name = document.getElementById('f_name').value.trim();
+    const type = document.getElementById('f_type').value;
+    const amount = document.getElementById('f_amount').value;
+    const date = document.getElementById('f_date').value;
+
+    if(!name || !amount) { showToast('يرجى ملء جميع الحقول', 'error'); return; }
+
+    const isIn = type === 'in';
+    const sign = isIn ? '+' : '-';
+    const color = isIn ? 'var(--accent3)' : 'var(--danger)';
+    const icon = isIn ? 'fa-arrow-down' : 'fa-arrow-up';
+    const bgColor = isIn ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)';
+    const cls = isIn ? 'in' : 'out';
+
+    const container = document.querySelector('#finance .transaction-item')?.parentElement;
+    if(container) {
+      const div = document.createElement('div');
+      div.className = 'transaction-item';
+      div.innerHTML = `
+        <div class="t-icon" style="background:${bgColor};color:${color}"><i class="fas ${icon}"></i></div>
+        <div class="t-info"><div class="t-name">${name}</div><div class="t-date">${date}</div></div>
+        <div class="t-amount ${cls}">${sign}${parseInt(amount).toLocaleString()} دج</div>
+        <div class="edit-btn-row" style="margin-right:auto">
+          <button class="btn-edit" onclick="editTransaction(this)"><i class="fas fa-edit"></i></button>
+          <button class="btn-delete" onclick="this.closest('.transaction-item').remove(); showToast('تم حذف المعاملة')"><i class="fas fa-trash"></i></button>
+        </div>`;
+      container.insertBefore(div, container.firstChild);
+    }
+    closeModal('modalFinance');
+    showToast('تم إضافة المعاملة بنجاح ✓');
+  }
+
+  function saveProduct() {
+    const name = document.getElementById('i_name').value.trim();
+    const cat = document.getElementById('i_cat').value;
+    const price = document.getElementById('i_price').value;
+    const qty = document.getElementById('i_qty').value;
+    const icon = document.getElementById('i_icon').value || '📦';
+    const min = parseInt(document.getElementById('i_min').value) || 5;
+
+    if(!name || !price) { showToast('يرجى ملء الحقول المطلوبة', 'error'); return; }
+
+    const qtyNum = parseInt(qty);
+    let badgeCls = 'badge-green', badgeText = `المخزون: ${qtyNum}`;
+    let fillPct = Math.min(100, Math.round((qtyNum/50)*100));
+    let fillColor = 'var(--accent)';
+    if(qtyNum <= min) { badgeCls = 'badge-red'; badgeText = `نفاذ قريب: ${qtyNum}`; fillColor = 'var(--danger)'; fillPct = Math.max(5, fillPct); }
+    else if(qtyNum <= min*2) { badgeCls = 'badge-orange'; fillColor = 'var(--accent4)'; }
+
+    const grid = document.querySelector('#inventory .products-grid');
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-img">${icon}</div>
+      <div class="product-name">${name}</div>
+      <div class="product-cat">${cat}</div>
+      <div class="product-footer">
+        <div class="product-price">${parseInt(price).toLocaleString()} دج</div>
+        <span class="badge ${badgeCls}">${badgeText}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${fillPct}%;background:${fillColor}"></div></div>
+      <div class="edit-btn-row" style="margin-top:10px">
+        <button class="btn-edit" style="flex:1" onclick="editProductCard(this)"><i class="fas fa-edit"></i> تعديل</button>
+        <button class="btn-delete" onclick="this.closest('.product-card').remove(); showToast('تم حذف المنتج')"><i class="fas fa-trash"></i></button>
+      </div>`;
+    grid.insertBefore(card, grid.firstChild);
+    closeModal('modalInventory');
+    showToast('تم إضافة المنتج بنجاح ✓');
+  }
+
+  function editSalesRow(btn) {
+    const tr = btn.closest('tr');
+    const cells = tr.querySelectorAll('td');
+    document.getElementById('modalSalesTitle').textContent = 'تعديل الطلب';
+    document.getElementById('s_id').value = cells[0].textContent.trim();
+    document.getElementById('s_client').value = cells[1].textContent.trim();
+    document.getElementById('s_date').value = cells[2].textContent.trim().replace(/\//g,'-');
+    document.getElementById('s_products').value = cells[3].textContent.trim();
+    document.getElementById('s_amount').value = cells[4].textContent.replace(/[^\d]/g,'');
+    openModal('modalSales');
+  }
+
+  function editTransaction(btn) {
+    const item = btn.closest('.transaction-item');
+    document.getElementById('modalFinanceTitle').textContent = 'تعديل المعاملة';
+    document.getElementById('f_name').value = item.querySelector('.t-name').textContent.trim();
+    document.getElementById('f_date').value = new Date().toISOString().split('T')[0];
+    const amtEl = item.querySelector('.t-amount');
+    document.getElementById('f_type').value = amtEl.classList.contains('in') ? 'in' : 'out';
+    document.getElementById('f_amount').value = amtEl.textContent.replace(/[^\d]/g,'');
+    openModal('modalFinance');
+  }
+
+  function editProductCard(btn) {
+    const card = btn.closest('.product-card');
+    document.getElementById('modalInventoryTitle').textContent = 'تعديل المنتج';
+    document.getElementById('i_name').value = card.querySelector('.product-name').textContent.trim();
+    document.getElementById('i_icon').value = card.querySelector('.product-img').textContent.trim();
+    document.getElementById('i_price').value = card.querySelector('.product-price').textContent.replace(/[^\d]/g,'');
+    document.getElementById('i_qty').value = card.querySelector('.badge').textContent.replace(/[^\d]/g,'');
+    openModal('modalInventory');
+  }
+
+  function deleteRow(btn) {
+    if(confirm('هل أنت متأكد من حذف هذا الطلب؟')) {
+      btn.closest('tr').remove();
+      showToast('تم حذف الطلب');
+    }
+  }
+
+  // Filter & Export buttons in sales
+  document.querySelectorAll('#sales .btn-sm').forEach(btn => {
+    btn.removeAttribute('data-bound');
+    const txt = btn.textContent.trim();
+    btn.addEventListener('click', () => {
+      if(txt.includes('تصفية')) {
+        showToast('يمكنك الفلترة بالنقر على رأس الجدول');
+      } else if(txt.includes('Excel')) {
+        showToast('جارٍ تصدير البيانات إلى Excel...');
+      } else {
+        showToast(`تم تنفيذ: ${txt}`);
+      }
+    });
+  });
+
+  // Reports cards clickable
+  document.querySelectorAll('#reports .card[style*="cursor"]').forEach(card => {
+    card.addEventListener('click', () => {
+      const title = card.querySelector('[style*="font-weight:700"]')?.textContent.trim() || 'التقرير';
+      showToast(`جارٍ تحميل ${title}...`);
+    });
+  });
+
+  // Export all reports button
+  const exportAllBtn = document.querySelector('#reports .btn-primary');
+  if(exportAllBtn) {
+    exportAllBtn.removeAttribute('data-bound');
+    exportAllBtn.addEventListener('click', () => showToast('جارٍ تصدير جميع التقارير بصيغة PDF...'));
+  }
+
+</script>
+<script src="app.js"></script>
+</body>
+</html>
